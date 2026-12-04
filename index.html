@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jawi — Portafolio real de vestidos a medida y trajes de fantasía confeccionados a mano, con atención en taller o a domicilio.">
+  <meta name="theme-color" content="#f6efe5">
+  <title>Jawi — Vestidos a medida y trajes de fantasía</title>
+  <link rel="icon" type="image/png" href="assets/logo-jawi.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="portfolio-data.js?v=3" defer></script>
+  <script src="script.js?v=3" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#portafolio">Ir al portafolio</a>
+
+  <!-- Barra superior compacta -->
+  <header class="site-header" id="site-header">
+    <div class="site-header-inner">
+      <a class="brand-crest" href="#inicio" data-filter-trigger="all" aria-label="Jawi, inicio y portafolio completo">
+        <span class="brand-emblem">
+          <img src="assets/logo-jawi.png" alt="" width="640" height="640">
+        </span>
+        <span class="brand-meta">
+          <strong>Jawi</strong>
+          <small>Taller a medida</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a href="#portafolio" data-nav-filter="all" aria-current="true">Todo</a>
+        <a href="#vestidos" data-nav-filter="vestidos">Vestidos</a>
+        <a href="#fantasia" data-nav-filter="fantasia">Fantasía</a>
+        <a href="#proceso" data-nav-section="proceso">Cómo pedir</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="header-cta whatsapp-link"
+          href="https://wa.me/"
+          data-contact-whatsapp
+          data-message="Hola Jawi, vi su portafolio y me gustaría cotizar una confección a medida."
+        >
+          <span>Cotizar</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-drawer-nav" aria-label="Navegación móvil">
+        <a href="#portafolio" data-mobile-link data-filter-trigger="all">Todo nuestro trabajo</a>
+        <a href="#vestidos" data-mobile-link data-filter-trigger="vestidos">Vestidos a medida</a>
+        <a href="#fantasia" data-mobile-link data-filter-trigger="fantasia">Trajes de fantasía</a>
+        <a href="#proceso" data-mobile-link>Medidas y cómo pedir</a>
+        <a class="btn btn-filled mobile-drawer-cta whatsapp-link" href="https://wa.me/" data-contact-whatsapp data-message="Hola Jawi, vi su portafolio y me gustaría cotizar una confección a medida.">
+          Hablar por WhatsApp <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- CABECERA COMPACTA + PORTAFOLIO REAL VISIBLE DESDE EL PRIMER VISTAZO -->
+    <section class="portfolio-section" id="portafolio" aria-labelledby="hero-heading">
+      <span id="vestidos" class="hash-anchor" aria-hidden="true"></span>
+      <span id="fantasia" class="hash-anchor" aria-hidden="true"></span>
+
+      <div class="shell">
+        <div class="masthead">
+          <div class="masthead-main">
+            <p class="masthead-kicker">Confección artesanal para bebés, niños y adultos</p>
+            <h1 class="masthead-title" id="hero-heading">
+              Vestidos de celebración y trajes de fantasía hechos a tu medida.
+            </h1>
+          </div>
+
+          <div class="masthead-side">
+            <p class="masthead-summary">
+              Todo lo que ves aquí es trabajo real salido de nuestro taller. Cortamos y cosemos cada prenda desde cero, con toma de medidas en taller o visita privada a domicilio.
+            </p>
+            <div class="masthead-badges" aria-label="Modalidades de atención">
+              <span>Cita en taller sin costo</span>
+              <span>Medidas a domicilio</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra adhesiva de clasificación -->
+        <div class="portfolio-toolbar" id="portfolio-toolbar">
+          <div class="universe-tabs" role="group" aria-label="Clasificación del portafolio">
+            <button type="button" class="universe-tab is-selected" data-filter-universe="all" aria-pressed="true">
+              Todo <span class="tab-count" data-count="all">18</span>
+            </button>
+            <button type="button" class="universe-tab" data-filter-universe="vestidos" aria-pressed="false">
+              Vestidos <span class="tab-count" data-count="vestidos">5</span>
+            </button>
+            <button type="button" class="universe-tab" data-filter-universe="fantasia" aria-pressed="false">
+              Fantasía <span class="tab-count" data-count="fantasia">13</span>
+            </button>
+          </div>
+
+          <div class="occasion-chips" data-subfilters role="group" aria-label="Filtrar por ocasión"></div>
+        </div>
+
+        <!-- Muro compacto del portafolio real -->
+        <div class="portfolio-wall" data-portfolio-wall aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN UNIFICADA Y CONDENSADA: TALLER, A DOMICILIO Y PEDIDO POR WHATSAPP -->
+    <section class="service-section" id="proceso" data-work-contact aria-labelledby="service-heading">
+      <span id="el-taller" class="hash-anchor" aria-hidden="true"></span>
+
+      <div class="shell">
+        <div class="service-layout">
+          <!-- Columna izquierda: Modalidades de medidas + etapas resumidas -->
+          <div class="service-info">
+            <p class="masthead-kicker">Atención cercana de principio a fin</p>
+            <h2 class="service-title" id="service-heading">
+              En nuestro taller o en la comodidad de tu casa.
+            </h2>
+            <p class="service-lead">
+              Elige cualquier pieza de nuestro portafolio como inspiración o envíanos tu propia idea. Definimos telas, medidas y presupuesto cerrado por WhatsApp.
+            </p>
+
+            <div class="modality-cards">
+              <div class="modality-card">
+                <strong>En el taller</strong>
+                <p>Te recibimos con cita previa sin costo adicional para elegir telas y tomar medidas.</p>
+              </div>
+              <div class="modality-card">
+                <strong>A domicilio</strong>
+                <p>Llevamos la toma de medidas a tu hogar con cita privada (sujeto a zona y disponibilidad).</p>
+              </div>
+            </div>
+
+            <div class="compact-steps" role="group" aria-label="Etapas del pedido">
+              <button type="button" class="step-pill is-active" data-step-btn="0" aria-pressed="true">
+                <strong>Idea y referencia</strong>
+                <small>Nos compartes ocasión, fecha y estilo.</small>
+              </button>
+              <button type="button" class="step-pill" data-step-btn="1" aria-pressed="false">
+                <strong>Diseño y medidas</strong>
+                <small data-step-measure-desc>Agendamos cita en nuestro taller.</small>
+              </button>
+              <button type="button" class="step-pill" data-step-btn="2" aria-pressed="false">
+                <strong>Cotización cerrada</strong>
+                <small>Confirmamos precio exacto y calendario.</small>
+              </button>
+              <button type="button" class="step-pill" data-step-btn="3" aria-pressed="false">
+                <strong>Confección y entrega</strong>
+                <small>Prueba final y prenda lista para tu evento.</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Simulador compacto con trabajo real -->
+          <div class="service-phone">
+            <div class="phone-switches">
+              <div class="mini-seg" role="group" aria-label="Tipo de prenda">
+                <button type="button" class="seg-btn is-selected" data-example="vestidos" aria-pressed="true">Vestidos</button>
+                <button type="button" class="seg-btn" data-example="fantasia" aria-pressed="false">Fantasía</button>
+              </div>
+              <div class="mini-seg" role="group" aria-label="Lugar de medidas">
+                <button type="button" class="seg-btn is-selected" data-measure="taller" aria-pressed="true">Taller</button>
+                <button type="button" class="seg-btn" data-measure="domicilio" aria-pressed="false">Domicilio</button>
+              </div>
+            </div>
+
+            <div class="phone-frame">
+              <div class="phone-header">
+                <div class="phone-avatar">
+                  <img src="assets/logo-jawi.png" width="38" height="38" alt="" loading="lazy">
+                  <span class="online-badge" aria-hidden="true"></span>
+                </div>
+                <div class="phone-contact-meta">
+                  <strong>Taller Jawi</strong>
+                  <span>Ejemplo de atención por WhatsApp</span>
+                </div>
+                <div class="phone-step-arrows">
+                  <button type="button" class="phone-arrow-btn" data-chat-prev aria-label="Etapa anterior">←</button>
+                  <button type="button" class="phone-arrow-btn" data-chat-next aria-label="Siguiente etapa">→</button>
+                </div>
+              </div>
+
+              <div class="phone-chat-viewport" data-chat-viewport role="region" aria-label="Conversación de ejemplo con Jawi" tabindex="0">
+                <div class="chat-messages" data-chat-messages></div>
+              </div>
+
+              <div class="phone-footer">
+                <a class="btn btn-whatsapp-full whatsapp-link" data-contact-whatsapp href="https://wa.me/">
+                  <span>Cotizar mi prenda en WhatsApp</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-minimal">
+      <small>© Jawi · Taller de confección a medida</small>
+      <a class="back-top-link" href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a
+    class="floating-wa whatsapp-link"
+    id="floating-wa"
+    href="https://wa.me/"
+    data-contact-whatsapp
+    data-message="Hola Jawi, vi su portafolio y me gustaría cotizar una confección a medida."
+    aria-label="Cotizar por WhatsApp"
+  >
+    <span class="floating-wa-dot" aria-hidden="true"></span>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- Vista ampliada del portafolio -->
+  <dialog class="atelier-lightbox" id="atelier-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <header class="lightbox-topbar">
+        <span class="lightbox-universe-tag" id="lightbox-universe-tag">Portafolio Jawi</span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-icon-btn" id="lightbox-prev" aria-label="Fotografía anterior">←</button>
+          <button type="button" class="lightbox-icon-btn" id="lightbox-next" aria-label="Siguiente fotografía">→</button>
+          <button type="button" class="lightbox-icon-btn" id="lightbox-close" aria-label="Cerrar vista ampliada">✕</button>
+        </div>
+      </header>
+
+      <div class="lightbox-stage" id="lightbox-stage">
+        <img class="lightbox-img" id="lightbox-img" alt="">
+      </div>
+
+      <footer class="lightbox-footer">
+        <div class="lightbox-info">
+          <p class="lightbox-category" id="lightbox-category"></p>
+          <h3 class="lightbox-title" id="lightbox-title" aria-live="polite"></h3>
+          <p class="lightbox-detail" id="lightbox-detail"></p>
+        </div>
+        <a class="btn btn-filled" id="lightbox-cta" href="https://wa.me/" target="_blank" rel="noopener noreferrer">
+          Cotizar pieza similar <span aria-hidden="true">↗</span>
+        </a>
+      </footer>
+    </div>
+  </dialog>
+</body>
+</html>
