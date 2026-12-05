@@ -1,5 +1,5 @@
 // ==========================================================================
-// JAWI — Motor Interactivo Condensado (Portafolio Real + Pedido por WhatsApp)
+// JAWI — Motor Interactivo Single-Page
 // Añade aquí el número de WhatsApp de Jawi con código de país y sin símbolos.
 // Ejemplo: const WHATSAPP_NUMBER = "5215512345678";
 // ==========================================================================
@@ -14,13 +14,18 @@ function buildWhatsAppUrl(text) {
 }
 
 (() => {
+  const root = document.documentElement;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const works = typeof JAWI_WORKS !== "undefined" ? JAWI_WORKS : [];
-  const featuredOrder = typeof JAWI_FEATURED_ORDER !== "undefined" ? JAWI_FEATURED_ORDER : [];
 
+  root.classList.add("tone-sync");
+  if ("IntersectionObserver" in window) {
+    root.classList.add("has-motion");
+  }
+
+  // Inicializar enlaces de WhatsApp
   function syncStaticWhatsAppLinks() {
     document.querySelectorAll(".whatsapp-link").forEach((link) => {
-      const message = link.dataset.message || "Hola Jawi, quiero cotizar una prenda a medida.";
+      const message = link.dataset.message || "Hola Jawi, quiero más información.";
       link.href = buildWhatsAppUrl(message);
       link.target = "_blank";
       link.rel = "noopener noreferrer";
@@ -28,46 +33,161 @@ function buildWhatsAppUrl(text) {
   }
   syncStaticWhatsAppLinks();
 
-  function resolveWorkSrc(item, useSmall = false) {
-    if (useSmall && item.small) {
-      return `public/images/${item.universe}/${item.small}`;
+  // Resolver URLs de fotografías del portafolio
+  function resolvePhotoSrc(universe, photo, useSmall = false) {
+    if (useSmall) {
+      if (photo.smallSrc) return photo.smallSrc;
+      if (photo.small) return `public/images/${universe}/${photo.small}`;
     }
-    return `public/images/${item.universe}/${item.file}`;
+    if (photo.src) return photo.src;
+    return `public/images/${universe}/${photo.file}`;
   }
 
-  function createWorkImg(item, sizes, eager = false) {
+  function createPortfolioImg(universe, photo, sizes) {
     const img = document.createElement("img");
-    img.alt = item.alt || item.title;
-    img.width = item.width;
-    img.height = item.height;
-    img.loading = eager ? "eager" : "lazy";
+    img.alt = photo.alt || "";
+    img.width = photo.width;
+    img.height = photo.height;
+    img.loading = "lazy";
     img.decoding = "async";
-    const fullUrl = resolveWorkSrc(item, false);
-    const smallUrl = resolveWorkSrc(item, true);
-    if (item.small && item.smallWidth) {
+    if (photo.position) {
+      img.style.objectPosition = photo.position;
+    }
+    const fullUrl = resolvePhotoSrc(universe, photo, false);
+    const smallUrl = resolvePhotoSrc(universe, photo, true);
+    if ((photo.small || photo.smallSrc) && photo.smallWidth) {
       img.sizes = sizes;
-      img.srcset = `${smallUrl} ${item.smallWidth}w, ${fullUrl} ${item.width}w`;
+      img.srcset = `${smallUrl} ${photo.smallWidth}w, ${fullUrl} ${photo.width}w`;
     }
     img.src = fullUrl;
     return img;
   }
 
-  function universeLabel(universe) {
-    return universe === "vestidos" ? "Vestidos" : "Fantasía";
-  }
-
   // ========================================================================
-  // MENÚ MÓVIL Y NAVEGACIÓN SUPERIOR
+  // NAVEGACIÓN FLOTANTE, GLIDER ACTIVO, TONOS Y BARRA DE PROGRESO
   // ========================================================================
 
   const header = document.getElementById("site-header");
+  const nav = document.getElementById("site-nav");
+  const navGlider = document.getElementById("nav-glider");
+  const scrollBar = document.getElementById("scroll-thread-bar");
+  const floatingWa = document.getElementById("floating-wa");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const phoneFrameEl = document.querySelector(".phone-frame");
+
+  const TONE_HEX = {
+    paper: "#f7f0e6",
+    walnut: "#261914",
+    wine: "#391126",
+    atelier: "#f2e8da",
+    sand: "#ebe0d1",
+  };
+
+  const navItems = nav
+    ? Array.from(nav.querySelectorAll("[data-nav-link]"))
+        .map((link) => ({
+          link,
+          section: document.getElementById(link.hash.slice(1)),
+        }))
+        .filter((item) => item.section)
+    : [];
+
+  const toneSections = Array.from(
+    document.querySelectorAll("[data-tone]")
+  ).filter((el) => el.matches(".hero-section, .chapter, .site-footer"));
+
+  let activeNavLink = navItems[0]?.link || null;
+  let scrollRaf = null;
+
+  function moveNavGlider(targetLink) {
+    if (!nav || !navGlider || !targetLink) return;
+    const navRect = nav.getBoundingClientRect();
+    const linkRect = targetLink.getBoundingClientRect();
+    if (navRect.width === 0 || linkRect.width === 0) return;
+    const offsetLeft = linkRect.left - navRect.left;
+    navGlider.style.width = `${linkRect.width}px`;
+    navGlider.style.transform = `translate3d(${offsetLeft}px, 0, 0)`;
+    nav.classList.add("has-glider");
+  }
+
+  function updateScrollState() {
+    scrollRaf = null;
+    const scrollY = window.scrollY || window.pageYOffset;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+
+    if (scrollBar) {
+      scrollBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
+    if (header) {
+      header.classList.toggle("is-scrolled", scrollY > 24);
+    }
+
+    // Sincronizar tono cromático según la sección dominante en pantalla
+    const probeLine = window.innerHeight * 0.52;
+    let nextTone = "paper";
+    for (const section of toneSections) {
+      if (section.getBoundingClientRect().top > probeLine) break;
+      nextTone = section.dataset.tone || nextTone;
+    }
+    if (root.dataset.tone !== nextTone) {
+      root.dataset.tone = nextTone;
+      if (themeMeta && TONE_HEX[nextTone]) {
+        themeMeta.setAttribute("content", TONE_HEX[nextTone]);
+      }
+    }
+
+    // Actualizar enlace activo del menú single-page
+    const navProbe = window.innerHeight * 0.38;
+    let nextLink = navItems[0]?.link || null;
+    for (const { link, section } of navItems) {
+      if (section.getBoundingClientRect().top <= navProbe) {
+        nextLink = link;
+      } else {
+        break;
+      }
+    }
+
+    if (nextLink && nextLink !== activeNavLink) {
+      activeNavLink?.removeAttribute("aria-current");
+      nextLink.setAttribute("aria-current", "location");
+      activeNavLink = nextLink;
+      moveNavGlider(nextLink);
+    }
+
+    // Mostrar u ocultar botón flotante de WhatsApp inteligentemente
+    if (floatingWa) {
+      const pastHero = scrollY > 440;
+      const phoneRect = phoneFrameEl ? phoneFrameEl.getBoundingClientRect() : null;
+      const phoneWhatsappVisible = phoneRect
+        ? phoneRect.top < window.innerHeight * 0.85 && phoneRect.bottom > window.innerHeight * 0.15
+        : false;
+      floatingWa.classList.toggle("is-visible", pastHero && !phoneWhatsappVisible);
+    }
+  }
+
+  function queueScrollUpdate() {
+    if (scrollRaf === null) {
+      scrollRaf = window.requestAnimationFrame(updateScrollState);
+    }
+  }
+
+  window.addEventListener("scroll", queueScrollUpdate, { passive: true });
+  window.addEventListener("resize", () => {
+    queueScrollUpdate();
+    if (activeNavLink) moveNavGlider(activeNavLink);
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      if (activeNavLink) moveNavGlider(activeNavLink);
+    });
+  }
+
+  // Menú móvil desplegable
   const menuToggle = document.getElementById("menu-toggle");
   const mobileDrawer = document.getElementById("mobile-drawer");
-  const navFilterLinks = Array.from(document.querySelectorAll("[data-nav-filter]"));
-  const navProcessLink = document.querySelector('[data-nav-section="proceso"]');
-  const processSection = document.getElementById("proceso");
-  const floatingWa = document.getElementById("floating-wa");
-  const phoneFrameEl = document.querySelector(".phone-frame");
 
   function closeMobileDrawer() {
     if (!menuToggle || !mobileDrawer) return;
@@ -87,7 +207,7 @@ function buildWhatsAppUrl(text) {
     });
 
     document.addEventListener("click", (event) => {
-      if (!mobileDrawer.hidden && header && !header.contains(event.target)) {
+      if (!mobileDrawer.hidden && !header.contains(event.target)) {
         closeMobileDrawer();
       }
     });
@@ -101,339 +221,370 @@ function buildWhatsAppUrl(text) {
   }
 
   // ========================================================================
-  // LIGHTBOX A PANTALLA COMPLETA
+  // SISTEMA DE REVELADO AL HACER SCROLL (INTERSECTION OBSERVER)
   // ========================================================================
 
-  const lightbox = document.getElementById("atelier-lightbox");
-  const lbImg = document.getElementById("lightbox-img");
-  const lbStage = document.getElementById("lightbox-stage");
-  const lbTag = document.getElementById("lightbox-universe-tag");
-  const lbCategory = document.getElementById("lightbox-category");
-  const lbTitle = document.getElementById("lightbox-title");
-  const lbDetail = document.getElementById("lightbox-detail");
-  const lbCta = document.getElementById("lightbox-cta");
-  const lbPrev = document.getElementById("lightbox-prev");
-  const lbNext = document.getElementById("lightbox-next");
-  const lbClose = document.getElementById("lightbox-close");
+  const revealObserver =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-in-view");
+              revealObserver.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+        )
+      : null;
 
-  let lbItems = [];
-  let lbIndex = 0;
-  let lbOpener = null;
-  let lbSwapTimer = null;
-
-  function renderLightbox(index, animate = false) {
-    if (!lbItems.length || !lightbox) return;
-    lbIndex = (index + lbItems.length) % lbItems.length;
-    const item = lbItems[lbIndex];
-
-    const apply = () => {
-      lbImg.src = resolveWorkSrc(item, false);
-      lbImg.alt = item.alt || item.title;
-      lbTag.textContent = universeLabel(item.universe);
-      lbCategory.textContent = item.group || "";
-      lbTitle.textContent = item.title;
-      lbDetail.textContent = item.detail || "";
-      lbCta.href = buildWhatsAppUrl(
-        `Hola Jawi, vi en su portafolio "${item.title}" y me gustaría cotizar una confección similar a medida.`
-      );
-      lbImg.classList.remove("is-changing");
-    };
-
-    window.clearTimeout(lbSwapTimer);
-    if (animate && !reducedMotion.matches) {
-      lbImg.classList.add("is-changing");
-      lbSwapTimer = window.setTimeout(apply, 140);
-    } else {
-      apply();
-    }
-  }
-
-  function openLightbox(itemsList, startIndex, openerEl) {
-    if (!lightbox || !itemsList.length) return;
-    lbItems = itemsList;
-    lbOpener = openerEl;
-    const multi = itemsList.length > 1;
-    if (lbPrev) lbPrev.hidden = !multi;
-    if (lbNext) lbNext.hidden = !multi;
-    renderLightbox(startIndex, false);
-    lightbox.showModal();
-  }
-
-  if (lightbox) {
-    lbPrev?.addEventListener("click", () => renderLightbox(lbIndex - 1, true));
-    lbNext?.addEventListener("click", () => renderLightbox(lbIndex + 1, true));
-    lbClose?.addEventListener("click", () => lightbox.close());
-
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) lightbox.close();
-    });
-
-    lightbox.addEventListener("close", () => {
-      lbOpener?.focus({ preventScroll: true });
-    });
-
-    lightbox.addEventListener("keydown", (event) => {
-      if (lbItems.length < 2) return;
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        renderLightbox(lbIndex - 1, true);
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        renderLightbox(lbIndex + 1, true);
-      }
-    });
-
-    let startX = null;
-    lbStage?.addEventListener("pointerdown", (e) => {
-      startX = e.clientX;
-    });
-    lbStage?.addEventListener("pointerup", (e) => {
-      if (startX === null || lbItems.length < 2) return;
-      const dx = e.clientX - startX;
-      startX = null;
-      if (Math.abs(dx) > 40) {
-        renderLightbox(lbIndex + (dx < 0 ? 1 : -1), true);
-      }
+  function observeReveals(scope = document) {
+    if (!revealObserver) return;
+    scope.querySelectorAll("[data-reveal]:not(.is-in-view)").forEach((el) => {
+      revealObserver.observe(el);
     });
   }
 
   // ========================================================================
-  // PORTAFOLIO INTERACTIVO EN PRIMER PLANO
+  // GALERÍAS LOOKBOOK (SIN MODAL)
   // ========================================================================
 
-  const wall = document.querySelector("[data-portfolio-wall]");
-  const subfiltersEl = document.querySelector("[data-subfilters]");
-  const universeTabs = Array.from(document.querySelectorAll("[data-filter-universe]"));
+  function mountCollectionGallery(section) {
+    const universe = section.dataset.universe;
+    const works = JAWI_PORTFOLIO[universe] || [];
+    const grid = section.querySelector("[data-work-grid]");
+    if (!grid) return;
 
-  let activeUniverse = "all";
-  let activeGroup = "all";
-  let syncChatUniverse = null;
+    const frames = works.flatMap((work) =>
+      work.photos.map((photo) => ({ universe, work, photo }))
+    );
 
-  // Actualizar contadores reales desde los datos
-  const countMap = {
-    all: works.length,
-    vestidos: works.filter((w) => w.universe === "vestidos").length,
-    fantasia: works.filter((w) => w.universe === "fantasia").length,
-  };
-  Object.entries(countMap).forEach(([key, val]) => {
-    const el = document.querySelector(`[data-count="${key}"]`);
-    if (el) el.textContent = String(val);
-  });
-
-  const orderIndex = new Map(featuredOrder.map((id, i) => [id, i]));
-  const orderedAllWorks = [...works].sort((a, b) => {
-    const ia = orderIndex.has(a.id) ? orderIndex.get(a.id) : 999;
-    const ib = orderIndex.has(b.id) ? orderIndex.get(b.id) : 999;
-    return ia - ib;
-  });
-
-  function updateHeaderActiveState(inProcessSection = false) {
-    navFilterLinks.forEach((link) => {
-      const match = !inProcessSection && link.dataset.navFilter === activeUniverse;
-      if (match) {
-        link.setAttribute("aria-current", "true");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
-    if (navProcessLink) {
-      if (inProcessSection) {
-        navProcessLink.setAttribute("aria-current", "true");
-      } else {
-        navProcessLink.removeAttribute("aria-current");
-      }
-    }
-  }
-
-  function renderOccasionChips() {
-    if (!subfiltersEl) return;
-    const pool =
-      activeUniverse === "all"
-        ? orderedAllWorks
-        : works.filter((w) => w.universe === activeUniverse);
-
-    const groups = Array.from(new Set(pool.map((w) => w.group).filter(Boolean)));
-    if (groups.length <= 1) {
-      subfiltersEl.hidden = true;
-      subfiltersEl.replaceChildren();
+    if (!frames.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "Próximamente nuevas piezas en esta colección.";
+      grid.append(empty);
       return;
     }
 
-    subfiltersEl.hidden = false;
-    const buttons = ["all", ...groups].map((grp) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "occasion-chip";
-      const selected = grp === activeGroup;
-      btn.classList.toggle("is-selected", selected);
-      btn.setAttribute("aria-pressed", String(selected));
-      btn.textContent = grp === "all" ? "Todas" : grp;
-      btn.addEventListener("click", () => {
-        if (activeGroup === grp) return;
-        activeGroup = grp;
-        renderOccasionChips();
-        renderPortfolioWall();
-      });
-      return btn;
-    });
-
-    subfiltersEl.replaceChildren(...buttons);
-  }
-
-  function renderPortfolioWall() {
-    if (!wall) return;
-    const baseList = activeUniverse === "all" ? orderedAllWorks : works;
-    const filtered = baseList.filter((w) => {
-      const uOk = activeUniverse === "all" || w.universe === activeUniverse;
-      const gOk = activeGroup === "all" || w.group === activeGroup;
-      return uOk && gOk;
-    });
-
-    if (filtered.length <= 2) {
-      wall.dataset.layout = "pair";
-    } else if (filtered.length <= 6) {
-      wall.dataset.layout = "compact";
-    } else {
-      delete wall.dataset.layout;
-    }
-
-    const cards = filtered.map((item, idx) => {
+    frames.forEach((frame, index) => {
       const card = document.createElement("figure");
-      card.className = "work-card";
-      card.style.animationDelay = `${Math.min(idx, 7) * 28}ms`;
+      card.className = "lookbook-card";
+      card.dataset.reveal = "card";
+      card.style.transitionDelay = `${(index % 3) * 70}ms`;
 
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "work-photo-btn";
-      btn.setAttribute("aria-label", `Ampliar fotografía: ${item.title}`);
-      btn.setAttribute("aria-haspopup", "dialog");
+      const displayTitle = frame.photo.caption || frame.work.title;
 
-      btn.append(
-        createWorkImg(
-          item,
-          "(max-width: 680px) 47vw, (max-width: 1040px) 31vw, 23vw",
-          idx < 4
-        )
+      const mediaWrap = document.createElement("div");
+      mediaWrap.className = "lookbook-media";
+      mediaWrap.dataset.fit = frame.photo.fit || "cover";
+      if (frame.photo.aspect) {
+        mediaWrap.dataset.aspect = frame.photo.aspect;
+      }
+
+      mediaWrap.append(
+        createPortfolioImg(universe, frame.photo, "(max-width: 780px) 92vw, 52vw")
       );
 
-      const pill = document.createElement("span");
-      pill.className = "work-pill";
-      pill.dataset.universe = item.universe;
-      pill.textContent = activeUniverse === "all" ? universeLabel(item.universe) : item.group;
-      btn.append(pill);
+      const caption = document.createElement("figcaption");
+      caption.className = "lookbook-caption";
 
-      btn.addEventListener("click", () => {
-        openLightbox(filtered, idx, btn);
+      const meta = document.createElement("div");
+      meta.className = "lookbook-meta";
+      const h3 = document.createElement("h3");
+      h3.textContent = displayTitle;
+      meta.append(h3);
+
+      if (frame.photo.detail) {
+        const detail = document.createElement("p");
+        detail.textContent = frame.photo.detail;
+        meta.append(detail);
+      }
+
+      const tag = document.createElement("span");
+      tag.className = "lookbook-tag";
+      tag.textContent = frame.work.category;
+
+      caption.append(meta, tag);
+      card.append(mediaWrap, caption);
+      grid.append(card);
+    });
+  }
+
+  document.querySelectorAll("[data-work-gallery]").forEach(mountCollectionGallery);
+
+  // ========================================================================
+  // ARCHIVO REAL DEL TALLER: TRABAJO HECHO POR NOSOTROS (#nuestro-trabajo)
+  // ========================================================================
+
+  function mountOurWorkSection(section) {
+    const grid = section.querySelector("[data-craft-grid]");
+    const subfiltersEl = section.querySelector("[data-craft-subfilters]");
+    const primaryTabs = Array.from(section.querySelectorAll("[data-craft-universe]"));
+    const items = typeof JAWI_OUR_WORK !== "undefined" ? JAWI_OUR_WORK : [];
+    if (!grid || !items.length) return;
+
+    let activeUniverse = "all";
+    let activeGroup = "all";
+
+    function universeLabel(universe) {
+      return universe === "vestidos" ? "Vestidos" : "Fantasía";
+    }
+
+    function renderSubfilters() {
+      if (!subfiltersEl) return;
+      const scopeItems =
+        activeUniverse === "all"
+          ? items
+          : items.filter((it) => it.universe === activeUniverse);
+
+      const groups = Array.from(new Set(scopeItems.map((it) => it.group).filter(Boolean)));
+      if (groups.length <= 1) {
+        subfiltersEl.hidden = true;
+        subfiltersEl.replaceChildren();
+        return;
+      }
+
+      subfiltersEl.hidden = false;
+      const chips = ["all", ...groups].map((grp) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "craft-chip";
+        const selected = grp === activeGroup;
+        btn.classList.toggle("is-selected", selected);
+        btn.setAttribute("aria-pressed", String(selected));
+        btn.textContent = grp === "all" ? "Todas las ocasiones" : grp;
+        btn.addEventListener("click", () => {
+          if (activeGroup === grp) return;
+          activeGroup = grp;
+          renderSubfilters();
+          renderCards();
+        });
+        return btn;
       });
 
-      const caption = document.createElement("figcaption");
-      caption.className = "work-caption";
-
-      const h2 = document.createElement("h2");
-      h2.textContent = item.title;
-
-      const meta = document.createElement("span");
-      meta.textContent =
-        activeUniverse === "all"
-          ? `${universeLabel(item.universe)} · ${item.group}`
-          : item.group;
-
-      caption.append(h2, meta);
-      card.append(btn, caption);
-      return card;
-    });
-
-    wall.replaceChildren(...cards);
-  }
-
-  function setPortfolioFilter(nextUniverse) {
-    const valid =
-      nextUniverse === "vestidos" || nextUniverse === "fantasia" ? nextUniverse : "all";
-    activeUniverse = valid;
-    activeGroup = "all";
-
-    universeTabs.forEach((tab) => {
-      const selected = tab.dataset.filterUniverse === valid;
-      tab.classList.toggle("is-selected", selected);
-      tab.setAttribute("aria-pressed", String(selected));
-    });
-
-    updateHeaderActiveState(false);
-    renderOccasionChips();
-    renderPortfolioWall();
-
-    if ((valid === "vestidos" || valid === "fantasia") && syncChatUniverse) {
-      syncChatUniverse(valid);
+      subfiltersEl.replaceChildren(...chips);
     }
+
+    function renderCards() {
+      const filtered = items.filter((it) => {
+        const matchUniverse = activeUniverse === "all" || it.universe === activeUniverse;
+        const matchGroup = activeGroup === "all" || it.group === activeGroup;
+        return matchUniverse && matchGroup;
+      });
+
+      if (filtered.length <= 2) {
+        grid.dataset.layout = "pair";
+      } else if (filtered.length <= 6) {
+        grid.dataset.layout = "compact";
+      } else {
+        delete grid.dataset.layout;
+      }
+
+      const cards = filtered.map((it, idx) => {
+        const card = document.createElement("figure");
+        card.className = "craft-card";
+        card.style.animationDelay = `${Math.min(idx, 8) * 35}ms`;
+
+        const mediaWrap = document.createElement("div");
+        mediaWrap.className = "craft-print-btn";
+
+        mediaWrap.append(
+          createPortfolioImg(
+            it.universe,
+            it,
+            "(max-width: 640px) 92vw, (max-width: 980px) 46vw, 31vw"
+          )
+        );
+
+        const badge = document.createElement("span");
+        badge.className = "craft-universe-pill";
+        badge.dataset.universe = it.universe;
+        badge.textContent = universeLabel(it.universe);
+
+        mediaWrap.append(badge);
+
+        const caption = document.createElement("figcaption");
+        caption.className = "craft-caption";
+
+        const top = document.createElement("div");
+        top.className = "craft-caption-top";
+
+        const h3 = document.createElement("h3");
+        h3.textContent = it.title;
+
+        const grp = document.createElement("span");
+        grp.className = "craft-group-label";
+        grp.textContent = it.group;
+
+        top.append(h3, grp);
+        caption.append(top);
+
+        if (it.detail) {
+          const desc = document.createElement("p");
+          desc.textContent = it.detail;
+          caption.append(desc);
+        }
+
+        card.append(mediaWrap, caption);
+        return card;
+      });
+
+      grid.replaceChildren(...cards);
+      queueScrollUpdate();
+    }
+
+    function setUniverseFilter(nextUniverse) {
+      activeUniverse = nextUniverse;
+      activeGroup = "all";
+      primaryTabs.forEach((tab) => {
+        const selected = tab.dataset.craftUniverse === nextUniverse;
+        tab.classList.toggle("is-selected", selected);
+        tab.setAttribute("aria-pressed", String(selected));
+      });
+      renderSubfilters();
+      renderCards();
+    }
+
+    primaryTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.craftUniverse || "all";
+        if (target === activeUniverse && activeGroup === "all") return;
+        setUniverseFilter(target);
+      });
+    });
+
+    document.querySelectorAll("[data-jump-work]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const targetUniverse = link.dataset.jumpWork;
+        if (targetUniverse) {
+          setUniverseFilter(targetUniverse);
+        }
+      });
+    });
+
+    setUniverseFilter("all");
   }
 
-  universeTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      setPortfolioFilter(tab.dataset.filterUniverse || "all");
-    });
-  });
+  const ourWorkSection = document.querySelector("[data-our-work]");
+  if (ourWorkSection) mountOurWorkSection(ourWorkSection);
 
-  navFilterLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      setPortfolioFilter(link.dataset.navFilter || "all");
-    });
-  });
-
-  document.querySelectorAll("[data-filter-trigger]").forEach((el) => {
-    el.addEventListener("click", () => {
-      setPortfolioFilter(el.dataset.filterTrigger || "all");
-    });
-  });
+  observeReveals(document);
 
   // ========================================================================
-  // SIMULADOR COMPACTO DE WHATSAPP (#proceso) CON TRABAJO REAL
+  // SIMULADOR DE CHAT INTERACTIVO (#proceso)
   // ========================================================================
 
-  function mountServiceChat(section) {
+  function mountProcessChat(section) {
+    const introEl = section.querySelector("[data-chat-intro]");
     const viewport = section.querySelector("[data-chat-viewport]");
     const messagesList = section.querySelector("[data-chat-messages]");
+    const typingEl = section.querySelector("[data-chat-typing]");
     const stepButtons = Array.from(section.querySelectorAll("[data-step-btn]"));
     const exampleButtons = Array.from(section.querySelectorAll("[data-example]"));
     const measureButtons = Array.from(section.querySelectorAll("[data-measure]"));
     const measureDesc = section.querySelector("[data-step-measure-desc]");
     const prevBtn = section.querySelector("[data-chat-prev]");
     const nextBtn = section.querySelector("[data-chat-next]");
+    const replayBtn = section.querySelector("[data-chat-replay]");
     const dynamicWaLinks = document.querySelectorAll("[data-contact-whatsapp]");
 
     const totalSteps = stepButtons.length;
     let currentUniverse = "vestidos";
     let currentMeasure = "taller";
-    let currentStep = 1; // Muestra desde el inicio la idea + foto real + respuesta de diseño
+    let currentStep = 0;
     let bubbles = [];
+    let visibleCount = 1;
+    let animTimer = null;
+    let autoPlayTimer = null;
+    let hasAutoStarted = false;
 
-    function syncStepUI() {
+    function clearTimers() {
+      window.clearTimeout(animTimer);
+      window.clearTimeout(autoPlayTimer);
+      typingEl.hidden = true;
+    }
+
+    function syncStepControlsUI() {
       stepButtons.forEach((btn, idx) => {
         const active = idx === currentStep;
         btn.classList.toggle("is-active", active);
         btn.setAttribute("aria-pressed", String(active));
       });
+
       if (prevBtn) prevBtn.disabled = currentStep === 0;
-      if (nextBtn) nextBtn.disabled = currentStep >= totalSteps - 1;
-
-      bubbles.forEach((b) => {
-        b.hidden = Number(b.dataset.step) > currentStep;
-      });
-
-      if (viewport) {
-        viewport.scrollTo({
-          top: viewport.scrollHeight,
-          behavior: reducedMotion.matches ? "instant" : "smooth",
-        });
-      }
+      const atEnd = currentStep >= totalSteps - 1;
+      if (nextBtn) nextBtn.hidden = atEnd;
+      if (replayBtn) replayBtn.hidden = !atEnd;
     }
 
-    function buildChat(universe, measureMode, keepStep = false) {
+    function goalBubbleCountForStep(stepIndex) {
+      let goal = 1;
+      bubbles.forEach((bubble, idx) => {
+        if (Number(bubble.dataset.step) <= stepIndex) {
+          goal = idx + 1;
+        }
+      });
+      return goal;
+    }
+
+    function scrollChatToBottom(smooth = true) {
+      if (!viewport) return;
+      viewport.scrollTo({
+        top: viewport.scrollHeight,
+        behavior: smooth && !reducedMotion.matches ? "smooth" : "instant",
+      });
+    }
+
+    function animateTowardsStep(stepIndex) {
+      window.clearTimeout(animTimer);
+      typingEl.hidden = true;
+      const goal = goalBubbleCountForStep(stepIndex);
+
+      if (reducedMotion.matches || goal <= visibleCount) {
+        bubbles.forEach((b, idx) => {
+          b.hidden = idx >= goal;
+        });
+        visibleCount = goal;
+        scrollChatToBottom(false);
+        return;
+      }
+
+      function revealNext() {
+        if (visibleCount >= goal) return;
+        const nextBubble = bubbles[visibleCount];
+        typingEl.dataset.speaker = nextBubble.dataset.speaker;
+        typingEl.hidden = false;
+        scrollChatToBottom(true);
+
+        animTimer = window.setTimeout(() => {
+          typingEl.hidden = true;
+          nextBubble.hidden = false;
+          visibleCount += 1;
+          scrollChatToBottom(true);
+          if (visibleCount < goal) {
+            animTimer = window.setTimeout(revealNext, 300);
+          }
+        }, 460);
+      }
+
+      revealNext();
+    }
+
+    function goToStep(stepIndex, stopAuto = true) {
+      if (stopAuto) window.clearTimeout(autoPlayTimer);
+      currentStep = Math.max(0, Math.min(totalSteps - 1, stepIndex));
+      syncStepControlsUI();
+      animateTowardsStep(currentStep);
+    }
+
+    function buildConversation(universe, measureMode) {
+      clearTimers();
       currentUniverse = universe;
       currentMeasure = measureMode;
       section.dataset.universe = universe;
 
       const data = JAWI_CONTACT[universe];
-      if (!data) return;
+      if (introEl && data) introEl.textContent = data.intro;
 
       exampleButtons.forEach((btn) => {
         const selected = btn.dataset.example === universe;
@@ -450,44 +601,55 @@ function buildWhatsAppUrl(text) {
       const atWorkshop = measureMode === "taller";
       if (measureDesc) {
         measureDesc.textContent = atWorkshop
-          ? "Agendamos cita en nuestro taller."
-          : "Coordinamos visita privada a tu hogar.";
+          ? "Te recibimos con cita previa en nuestro taller para tomar tus medidas."
+          : "Coordinamos una visita privada a tu domicilio según tu ubicación.";
       }
 
-      const suffix = atWorkshop
+      const measureSuffix = atWorkshop
         ? "Me gustaría agendar cita en el taller para la toma de medidas."
-        : "Quisiera consultar disponibilidad para toma de medidas a domicilio.";
-      const composed = `${data.message} ${suffix}`;
+        : "Quisiera consultar disponibilidad y costo adicional para toma de medidas a domicilio.";
+      const composedMessage = `${data.message} ${measureSuffix}`;
+
       dynamicWaLinks.forEach((link) => {
-        link.href = buildWhatsAppUrl(composed);
+        link.href = buildWhatsAppUrl(composedMessage);
       });
 
-      const refWork =
-        works.find((w) => w.id === data.reference) ||
-        works.find((w) => w.universe === universe);
+      const works = JAWI_PORTFOLIO[universe] || [];
+      const refPhoto =
+        works.find((w) => w.id === data.reference)?.photos[0] ||
+        works.find((w) => w.photos.length)?.photos[0];
 
       const script = [
         { step: 0, speaker: "Cliente", text: data.idea },
-        ...(refWork
-          ? [{ step: 0, speaker: "Cliente", text: data.photo, work: refWork }]
+        ...(refPhoto
+          ? [{ step: 1, speaker: "Cliente", text: data.photo, photo: refPhoto }]
           : []),
-        { step: 1, speaker: "Jawi", text: data.design },
+        { step: 2, speaker: "Jawi", text: data.design },
         {
-          step: 1,
+          step: 2,
+          speaker: "Cliente",
+          text: atWorkshop
+            ? "¿Puedo pasar al taller esta semana para la toma de medidas?"
+            : "¿Pueden venir a mi domicilio para tomarme las medidas?",
+        },
+        {
+          step: 2,
           speaker: "Jawi",
           text: atWorkshop
-            ? "Te esperamos con cita previa en nuestro taller sin costo adicional."
-            : "Compártenos tu zona o colonia para agendar la visita a domicilio.",
+            ? "¡Claro que sí! Dinos qué horario te acomoda y reservamos tu cita sin costo adicional."
+            : "¡Por supuesto! Compártenos tu colonia o zona para confirmar cobertura y el costo de visita.",
         },
-        { step: 2, speaker: "Jawi", text: data.quote },
-        { step: 3, speaker: "Jawi", text: data.delivery },
+        { step: 3, speaker: "Jawi", text: data.quote },
+        { step: 4, speaker: "Jawi", text: data.sewing },
+        { step: 5, speaker: "Jawi", text: data.delivery },
       ];
 
-      bubbles = script.map((entry) => {
+      bubbles = script.map((entry, idx) => {
         const box = document.createElement("div");
         box.className = "chat-bubble";
         box.dataset.speaker = entry.speaker;
         box.dataset.step = String(entry.step);
+        box.hidden = !reducedMotion.matches && idx > 0;
 
         const head = document.createElement("span");
         head.className = "chat-bubble-head";
@@ -495,115 +657,114 @@ function buildWhatsAppUrl(text) {
 
         const body = document.createElement("p");
         body.textContent = entry.text;
+
         box.append(head, body);
 
-        if (entry.work) {
+        if (entry.photo) {
           const mediaWrap = document.createElement("div");
           mediaWrap.className = "chat-bubble-photo";
-          mediaWrap.append(createWorkImg(entry.work, "150px", false));
+          mediaWrap.append(createPortfolioImg(universe, entry.photo, "180px"));
           box.append(mediaWrap);
         }
+
+        const meta = document.createElement("span");
+        meta.className = "chat-bubble-meta";
+        meta.setAttribute("aria-hidden", "true");
+        meta.innerHTML = `<span class="chat-checks">✓✓</span>`;
+        box.append(meta);
 
         return box;
       });
 
       messagesList.replaceChildren(...bubbles);
-      if (!keepStep) currentStep = 1;
-      syncStepUI();
+      visibleCount = reducedMotion.matches ? bubbles.length : 1;
+      currentStep = reducedMotion.matches ? totalSteps - 1 : 0;
+      syncStepControlsUI();
+      viewport?.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function startGentleTour() {
+      if (reducedMotion.matches) {
+        goToStep(totalSteps - 1, true);
+        return;
+      }
+      buildConversation(currentUniverse, currentMeasure);
+
+      function advanceAuto() {
+        if (currentStep >= totalSteps - 1) return;
+        goToStep(currentStep + 1, false);
+        const waitMs = currentStep === 2 ? 2700 : 1950;
+        autoPlayTimer = window.setTimeout(advanceAuto, waitMs);
+      }
+
+      autoPlayTimer = window.setTimeout(advanceAuto, 1100);
     }
 
     stepButtons.forEach((btn, idx) => {
-      btn.addEventListener("click", () => {
-        currentStep = idx;
-        syncStepUI();
-      });
+      btn.addEventListener("click", () => goToStep(idx, true));
     });
 
     exampleButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         if (btn.dataset.example === currentUniverse) return;
-        buildChat(btn.dataset.example, currentMeasure, false);
+        buildConversation(btn.dataset.example, currentMeasure);
+        goToStep(1, true);
       });
     });
 
     measureButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         if (btn.dataset.measure === currentMeasure) return;
-        currentStep = Math.max(currentStep, 1);
-        buildChat(currentUniverse, btn.dataset.measure, true);
+        buildConversation(currentUniverse, btn.dataset.measure);
+        goToStep(2, true);
       });
     });
 
-    prevBtn?.addEventListener("click", () => {
-      currentStep = Math.max(0, currentStep - 1);
-      syncStepUI();
+    prevBtn?.addEventListener("click", () => goToStep(currentStep - 1, true));
+    nextBtn?.addEventListener("click", () => goToStep(currentStep + 1, true));
+    replayBtn?.addEventListener("click", () => startGentleTour());
+
+    document.querySelectorAll("[data-contact-choice]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const chosen = trigger.dataset.contactChoice;
+        if (chosen && JAWI_CONTACT[chosen] && chosen !== currentUniverse) {
+          buildConversation(chosen, currentMeasure);
+        }
+      });
     });
 
-    nextBtn?.addEventListener("click", () => {
-      currentStep = Math.min(totalSteps - 1, currentStep + 1);
-      syncStepUI();
-    });
+    const urlUniverse = new URLSearchParams(location.search).get("universo");
+    const hashUniverse = location.hash.includes("fantasia")
+      ? "fantasia"
+      : location.hash.includes("vestidos")
+        ? "vestidos"
+        : null;
+    const initialUniverse =
+      (urlUniverse && JAWI_CONTACT[urlUniverse] && urlUniverse) ||
+      hashUniverse ||
+      "vestidos";
 
-    syncChatUniverse = (universe) => {
-      if (universe !== currentUniverse && JAWI_CONTACT[universe]) {
-        buildChat(universe, currentMeasure, true);
-      }
-    };
+    buildConversation(initialUniverse, "taller");
 
-    buildChat("vestidos", "taller", false);
-  }
-
-  if (processSection) mountServiceChat(processSection);
-
-  // ========================================================================
-  // ESTADO INICIAL SEGÚN URL (?universo= o #vestidos / #fantasia) Y SCROLL
-  // ========================================================================
-
-  function applyUrlFilter() {
-    const paramUniverse = new URLSearchParams(location.search).get("universo");
-    const hash = location.hash.toLowerCase();
-    if (paramUniverse === "vestidos" || hash === "#vestidos") {
-      setPortfolioFilter("vestidos");
-    } else if (paramUniverse === "fantasia" || hash === "#fantasia") {
-      setPortfolioFilter("fantasia");
-    } else {
-      setPortfolioFilter("all");
-    }
-  }
-  applyUrlFilter();
-
-  window.addEventListener("hashchange", () => {
-    const hash = location.hash.toLowerCase();
-    if (hash === "#vestidos") setPortfolioFilter("vestidos");
-    else if (hash === "#fantasia") setPortfolioFilter("fantasia");
-  });
-
-  let rafId = null;
-  function onScroll() {
-    rafId = null;
-    const scrollY = window.scrollY || window.pageYOffset;
-
-    if (processSection) {
-      const rect = processSection.getBoundingClientRect();
-      updateHeaderActiveState(rect.top <= window.innerHeight * 0.42);
-    }
-
-    if (floatingWa) {
-      const showBase = scrollY > 260;
-      const phoneRect = phoneFrameEl ? phoneFrameEl.getBoundingClientRect() : null;
-      const phoneVisible = phoneRect
-        ? phoneRect.top < window.innerHeight * 0.88 && phoneRect.bottom > window.innerHeight * 0.12
-        : false;
-      floatingWa.classList.toggle("is-visible", showBase && !phoneVisible);
+    if ("IntersectionObserver" in window && viewport) {
+      const phoneObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting && !hasAutoStarted) {
+            hasAutoStarted = true;
+            startGentleTour();
+            phoneObserver.disconnect();
+          }
+        },
+        { threshold: 0.45 }
+      );
+      phoneObserver.observe(viewport);
     }
   }
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (rafId === null) rafId = window.requestAnimationFrame(onScroll);
-    },
-    { passive: true }
-  );
-  onScroll();
+  const processSection = document.querySelector("[data-work-contact]");
+  if (processSection) mountProcessChat(processSection);
+
+  // Estado inicial de cabecera y revelados visibles al cargar
+  updateScrollState();
+  if (activeNavLink) moveNavGlider(activeNavLink);
 })();

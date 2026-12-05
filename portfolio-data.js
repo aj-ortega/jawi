@@ -1,7 +1,134 @@
-// Portafolio real de Jawi — 18 piezas confeccionadas a medida en el taller.
-// Clasificadas únicamente a partir de public/images/vestidos/ y public/images/fantasia/.
+// Portafolio editorial de Jawi + Archivo real de piezas confeccionadas por el taller.
+// `JAWI_PORTFOLIO` presenta la selección destacada en las secciones Vestidos y Fantasía.
+// `JAWI_OUR_WORK` reúne las 18 fotografías reales del trabajo hecho por Jawi, clasificadas en `vestidos` y `fantasia`.
 
-const JAWI_WORKS = [
+const JAWI_PORTFOLIO = {
+  vestidos: [
+    {
+      id: "organza-dorada",
+      title: "Vestido dorado de organza",
+      category: "Alta Costura",
+      photos: [
+        {
+          src: "assets/portada-vestidos.webp",
+          smallSrc: "assets/portada-vestidos-768.webp",
+          smallWidth: 768,
+          width: 1122,
+          height: 1402,
+          detail: "Drapeado orgánico hecho a mano sobre escote corazón y falda en capas.",
+          alt: "Vestido largo dorado de organza con corpiño drapeado y falda voluminosa",
+        },
+      ],
+    },
+    {
+      id: "azul-lago",
+      title: "Vestido azul rey de hombros caídos",
+      category: "Hecho por Jawi · Gala",
+      photos: [
+        {
+          file: "azul-lago.webp",
+          small: "azul-lago-sm.webp",
+          smallWidth: 560,
+          width: 914,
+          height: 1280,
+          position: "50% 65%",
+          detail: "Escote bardot envolvente, cintura enmarcada en cinta satinada y falda larga fluida.",
+          alt: "Clienta frente a un lago con vestido largo azul rey de hombros descubiertos hecho a medida",
+        },
+      ],
+    },
+    {
+      id: "rosa-primer-ano",
+      title: "Vestido rosa perlado de primer año",
+      category: "Hecho por Jawi · Celebración",
+      photos: [
+        {
+          file: "rosa-primer-ano.webp",
+          small: "rosa-primer-ano-sm.webp",
+          smallWidth: 680,
+          width: 1080,
+          height: 720,
+          position: "50% 48%",
+          detail: "Satén rosa pastel con mangas globo, perlas delicadas y volumen suave para bebés.",
+          alt: "Bebé sentada en su sesión de primer cumpleaños con vestido rosa pastel satinado hecho por Jawi",
+        },
+      ],
+    },
+  ],
+
+  fantasia: [
+    {
+      id: "mariposa-encantada",
+      title: "Mariposa del bosque encantado",
+      category: "Escénico",
+      photos: [
+        {
+          src: "assets/portada-fantasia.webp",
+          smallSrc: "assets/portada-fantasia-768.webp",
+          smallWidth: 768,
+          width: 1122,
+          height: 1402,
+          detail: "Alas bordadas a mano en tonos cálidos y falda de tul multicapa.",
+          alt: "Niña con vestido color vino, cinturón floral y grandes alas de mariposa bordadas",
+        },
+      ],
+    },
+    {
+      id: "estrella-escenica",
+      title: "Estrella pop con chaqueta dorada",
+      category: "Hecho por Jawi · Escénico",
+      photos: [
+        {
+          file: "estrella-escenica.webp",
+          small: "estrella-escenica-sm.webp",
+          smallWidth: 560,
+          width: 1050,
+          height: 1400,
+          position: "50% 45%",
+          detail: "Vestido blanco con vuelo de tul, torera negra con hombreras doradas y pasamanería.",
+          alt: "Niña con vestuario escénico blanco, chaqueta negra con galones dorados y trenza morada",
+        },
+      ],
+    },
+    {
+      id: "capitan-cama",
+      title: "Pequeño capitán con escudo",
+      category: "Hecho por Jawi · Bebés",
+      photos: [
+        {
+          file: "capitan-cama.webp",
+          small: "capitan-cama-sm.webp",
+          smallWidth: 560,
+          width: 960,
+          height: 1280,
+          position: "50% 52%",
+          detail: "Confección suave sin costuras molestas, pensada especialmente para piel delicada.",
+          alt: "Bebé sentado con traje azul y rojo hecho a medida con estrella en el pecho y escudo",
+        },
+      ],
+    },
+    {
+      id: "pequenos-maquinistas",
+      title: "Dúo de pequeños maquinistas",
+      category: "Hecho por Jawi · Temáticos",
+      photos: [
+        {
+          file: "pequenos-maquinistas.webp",
+          small: "pequenos-maquinistas-sm.webp",
+          smallWidth: 560,
+          width: 1051,
+          height: 1400,
+          position: "50% 80%",
+          detail: "Overoles frescos, gorras ferroviarias a rayas y pañuelos coordinados para jugar.",
+          alt: "Dos niños pequeños tomados de la mano con trajes de maquinista de tren y gorras a rayas",
+        },
+      ],
+    },
+  ],
+};
+
+// Archivo completo del trabajo real hecho por Jawi (18 fotografías clasificadas)
+const JAWI_OUR_WORK = [
   // ======================== VESTIDOS (5 fotografías) ========================
   {
     id: "azul-lago",
@@ -17,30 +144,30 @@ const JAWI_WORKS = [
     alt: "Clienta frente a un lago luciendo vestido largo azul rey de hombros descubiertos hecho a medida",
   },
   {
-    id: "brocado-carmesi",
-    universe: "vestidos",
-    group: "Ceremonia infantil",
-    title: "Vestido carmesí en brocado floral",
-    file: "brocado-carmesi.webp",
-    small: "brocado-carmesi-sm.webp",
-    smallWidth: 560,
-    width: 780,
-    height: 1040,
-    detail: "Tejido labrado con destellos sutiles, fajín satinado rosa y cascada de olanes al frente.",
-    alt: "Niña sonriente en jardín con vestido largo rojo carmesí en brocado floral y olanes",
-  },
-  {
     id: "rosa-primer-ano",
     universe: "vestidos",
-    group: "Primer año",
-    title: "Vestido rosa perlado de celebración",
+    group: "Celebración",
+    title: "Vestido rosa perlado de primer año",
     file: "rosa-primer-ano.webp",
     small: "rosa-primer-ano-sm.webp",
     smallWidth: 680,
     width: 1080,
     height: 720,
-    detail: "Satén rosa pastel con mangas globo, perlas delicadas y forro interior suave para bebé.",
+    detail: "Satén rosa pastel con mangas globo, perlas delicadas y forro suave para bebé.",
     alt: "Bebé en su sesión de primer cumpleaños con vestido rosa pastel satinado confeccionado por Jawi",
+  },
+  {
+    id: "rosa-primer-ano-detalle",
+    universe: "vestidos",
+    group: "Celebración",
+    title: "Corpiño bordado con perlas y mariposas",
+    file: "rosa-primer-ano-detalle.webp",
+    small: "rosa-primer-ano-detalle-sm.webp",
+    smallWidth: 680,
+    width: 1080,
+    height: 720,
+    detail: "Detalle artesanal recamado a mano en tonos pastel sobre mangas abullonadas.",
+    alt: "Primer plano del corpiño bordado con perlas y pedrería pastel en vestido rosa de bebé",
   },
   {
     id: "azul-lago-movimiento",
@@ -56,17 +183,17 @@ const JAWI_WORKS = [
     alt: "Vista completa del vuelo y caída del vestido largo azul rey frente al lago",
   },
   {
-    id: "rosa-primer-ano-detalle",
+    id: "brocado-carmesi",
     universe: "vestidos",
-    group: "Primer año",
-    title: "Corpiño bordado con perlas y mariposas",
-    file: "rosa-primer-ano-detalle.webp",
-    small: "rosa-primer-ano-detalle-sm.webp",
-    smallWidth: 680,
-    width: 1080,
-    height: 720,
-    detail: "Detalle artesanal recamado a mano en tonos pastel sobre mangas abullonadas.",
-    alt: "Primer plano del corpiño bordado con perlas y pedrería pastel en vestido rosa de bebé",
+    group: "Ceremonia Infantil",
+    title: "Vestido carmesí en brocado floral",
+    file: "brocado-carmesi.webp",
+    small: "brocado-carmesi-sm.webp",
+    smallWidth: 560,
+    width: 780,
+    height: 1040,
+    detail: "Tejido labrado con destellos sutiles, fajín satinado rosa y cascada de olanes al frente.",
+    alt: "Niña sonriente en jardín con vestido largo rojo carmesí en brocado floral y olanes",
   },
 
   // ======================== FANTASÍA (13 fotografías) =======================
@@ -99,7 +226,7 @@ const JAWI_WORKS = [
   {
     id: "familia-juguetes",
     universe: "fantasia",
-    group: "Familiar y adultos",
+    group: "Familiar y Adultos",
     title: "Familia vaquera y guardián espacial",
     file: "familia-juguetes.webp",
     small: "familia-juguetes-sm.webp",
@@ -108,19 +235,6 @@ const JAWI_WORKS = [
     height: 1024,
     detail: "Conjunto coordinado para mamá e hijos con camisas vaqueras, chaleco y traje espacial.",
     alt: "Mamá y sus dos hijos pequeños con disfraces coordinados de vaqueros y guardián espacial",
-  },
-  {
-    id: "pequenos-maquinistas",
-    universe: "fantasia",
-    group: "Infantil",
-    title: "Dúo de pequeños maquinistas",
-    file: "pequenos-maquinistas.webp",
-    small: "pequenos-maquinistas-sm.webp",
-    smallWidth: 560,
-    width: 1051,
-    height: 1400,
-    detail: "Overoles frescos, gorras ferroviarias a rayas y pañuelos coordinados para jugar.",
-    alt: "Dos niños pequeños tomados de la mano con trajes de maquinista de tren y gorras a rayas",
   },
   {
     id: "smash-cake-azul",
@@ -134,6 +248,19 @@ const JAWI_WORKS = [
     height: 1120,
     detail: "Cubrepañal azul marino con destellos dorados, tirantes blancos y moño para primer año.",
     alt: "Bebé sonriente con corbatín azul marino y tirantes blancos junto a su pastel de cumpleaños",
+  },
+  {
+    id: "pequenos-maquinistas",
+    universe: "fantasia",
+    group: "Infantil",
+    title: "Dúo de pequeños maquinistas",
+    file: "pequenos-maquinistas.webp",
+    small: "pequenos-maquinistas-sm.webp",
+    smallWidth: 560,
+    width: 1051,
+    height: 1400,
+    detail: "Overoles frescos, gorras ferroviarias a rayas y pañuelos coordinados para jugar.",
+    alt: "Dos niños pequeños tomados de la mano con trajes de maquinista de tren y gorras a rayas",
   },
   {
     id: "lunares-rojos",
@@ -152,7 +279,7 @@ const JAWI_WORKS = [
     id: "capitan-cama",
     universe: "fantasia",
     group: "Bebés",
-    title: "Pequeño capitán con escudo",
+    title: "Pequeño capitán en casa",
     file: "capitan-cama.webp",
     small: "capitan-cama-sm.webp",
     smallWidth: 560,
@@ -160,6 +287,19 @@ const JAWI_WORKS = [
     height: 1280,
     detail: "Enterizo acolchado ligero con estrella aplicada y puños suaves para piel delicada.",
     alt: "Bebé sentado con traje azul y rojo de superhéroe sosteniendo su escudo redondo",
+  },
+  {
+    id: "duo-juguetes",
+    universe: "fantasia",
+    group: "Infantil",
+    title: "Hermanos vaquero y guardián espacial",
+    file: "duo-juguetes.webp",
+    small: "duo-juguetes-sm.webp",
+    smallWidth: 680,
+    width: 1024,
+    height: 768,
+    detail: "Chaleco vaquero con textura suave y traje espacial con capucha y alas acolchadas.",
+    alt: "Dos hermanitos sentados en escaleras vestidos de vaquero y guardián espacial",
   },
   {
     id: "aventura-tutu",
@@ -186,19 +326,6 @@ const JAWI_WORKS = [
     height: 942,
     detail: "Satén lila con sobrecapa festoneada, flores plateadas brillantes y cadenas de perlas.",
     alt: "Niña sonriente con vestido lila de princesa, flores plateadas en la falda y tiara",
-  },
-  {
-    id: "duo-juguetes",
-    universe: "fantasia",
-    group: "Infantil",
-    title: "Hermanos vaquero y guardián espacial",
-    file: "duo-juguetes.webp",
-    small: "duo-juguetes-sm.webp",
-    smallWidth: 680,
-    width: 1024,
-    height: 768,
-    detail: "Chaleco vaquero con textura suave y traje espacial con capucha y alas acolchadas.",
-    alt: "Dos hermanitos sentados en escaleras vestidos de vaquero y guardián espacial",
   },
   {
     id: "tutu-dorado-rosa",
@@ -229,7 +356,7 @@ const JAWI_WORKS = [
   {
     id: "escuadron-heroes",
     universe: "fantasia",
-    group: "Familiar y adultos",
+    group: "Familiar y Adultos",
     title: "Escuadrón de superhéroes adultos",
     file: "escuadron-heroes.webp",
     small: "escuadron-heroes-sm.webp",
@@ -241,47 +368,32 @@ const JAWI_WORKS = [
   },
 ];
 
-// Orden equilibrado cuando se muestra "Todo el portafolio" para alternar Vestidos y Fantasía desde la primera fila
-const JAWI_FEATURED_ORDER = [
-  "azul-lago",
-  "estrella-escenica",
-  "brocado-carmesi",
-  "circo-arlequin",
-  "rosa-primer-ano",
-  "familia-juguetes",
-  "pequenos-maquinistas",
-  "capitan-cama",
-  "azul-lago-movimiento",
-  "smash-cake-azul",
-  "lunares-rojos",
-  "aventura-tutu",
-  "rosa-primer-ano-detalle",
-  "princesa-lila",
-  "tutu-dorado-rosa",
-  "duo-juguetes",
-  "hada-miniatura",
-  "escuadron-heroes",
-];
-
 const JAWI_CONTACT = {
   vestidos: {
     label: "Vestidos",
     reference: "azul-lago",
-    idea: "Hola Jawi, busco un vestido a medida para una celebración el próximo mes.",
-    photo: "Me encantó este vestido de su portafolio por el escote y la caída de la falda.",
-    design: "¡Con gusto! Elegimos contigo la tela y el tono exacto. Coordinemos tus medidas.",
-    quote: "Con el diseño y tus medidas listos, te enviamos cotización cerrada y apartamos fecha.",
-    delivery: "¡Tu vestido está terminado! Coordinemos la prueba final y entrega.",
-    message: "Hola Jawi, vi su portafolio y me gustaría cotizar un vestido a medida.",
+    intro:
+      "Cuéntanos qué imaginas para tu celebración. Haz clic en cada etapa para ver cómo diseñamos y confeccionamos tu vestido contigo.",
+    idea: "¡Hola, Jawi! Busco un vestido especial para una celebración el próximo mes. Quisiera un escote favorecedor y una falda larga con caída ligera.",
+    photo: "Les comparto este vestido hecho por ustedes del estilo de hombros caídos y movimiento que me encanta.",
+    design: "¡Qué hermosa elección! Podemos adaptar el tono y el escote a tu gusto con telas fluidas. Coordinemos la toma de medidas.",
+    quote: "Con el diseño, las telas y tus medidas definidas, te enviamos la cotización cerrada y reservamos tu fecha de entrega.",
+    sewing: "¡Pedido confirmado! Ya comenzamos el corte y la confección artesanal de tu vestido en el taller.",
+    delivery: "¡Tu vestido quedó precioso y listo! Coordinemos la prueba final y entrega para que brilles en la celebración.",
+    message: "Hola Jawi, me gustaría cotizar un vestido a medida para una ocasión especial.",
   },
+
   fantasia: {
     label: "Fantasía",
-    reference: "estrella-escenica",
-    idea: "Hola Jawi, queremos un traje personalizado para una fiesta temática infantil.",
-    photo: "Vimos este traje hecho por ustedes y buscamos ese nivel de detalle y comodidad.",
-    design: "¡Nos encanta! Usamos telas suaves y costuras cómodas para jugar. Agendemos medidas.",
-    quote: "Con el personaje y sus medidas listos, te confirmamos precio cerrado y fecha de entrega.",
-    delivery: "¡El traje quedó listo y lleno de detalles! Coordinemos la entrega antes del evento.",
-    message: "Hola Jawi, vi su portafolio y me gustaría cotizar un traje o disfraz a medida.",
+    reference: "capitan-cama",
+    intro:
+      "Comparte el personaje o temática de tu fiesta. Explora paso a paso cómo creamos un disfraz cómodo, resistente y único.",
+    idea: "¡Hola, Jawi! Para un cumpleaños temático queremos un traje personalizado de superhéroe que sea muy suave y cómodo.",
+    photo: "Vimos este traje en su portafolio y nos encantaría lograr algo así a su medida.",
+    design: "¡Nos encanta! Usaremos telas frescas y costuras suaves para que pueda moverse y jugar sin molestias. Agendemos sus medidas.",
+    quote: "Con el personaje, los materiales y las medidas listos, te compartimos el presupuesto exacto y la fecha de entrega.",
+    sewing: "¡Manos a la obra! Ya estamos cosiendo el traje y los detalles del personaje en el taller.",
+    delivery: "¡El disfraz está terminado y lleno de detalles! Coordinemos la entrega antes de la fiesta.",
+    message: "Hola Jawi, me gustaría cotizar un traje o disfraz personalizado para una fiesta temática.",
   },
 };
