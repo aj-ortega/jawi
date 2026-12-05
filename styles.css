@@ -2420,6 +2420,27 @@ button {
   .phone-stage {
     margin-top: 8px;
   }
+
+  .lookbook-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .lookbook-meta {
+    width: 100%;
+  }
+
+  .lookbook-tag {
+    order: -1;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+  }
 }
 
 @media (max-width: 780px) {
@@ -2469,22 +2490,6 @@ button {
 
   .lookbook-dresses .lookbook-card:nth-child(3) .lookbook-media {
     aspect-ratio: 4 / 3;
-  }
-
-  .lookbook-caption {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  .lookbook-tag {
-    order: -1;
-    justify-self: start;
-    white-space: nowrap;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
   }
 
   /* Pestañas y filtros táctiles en móvil */
