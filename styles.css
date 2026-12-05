@@ -5,12 +5,12 @@
 @property --tone-bg {
   syntax: "<color>";
   inherits: true;
-  initial-value: #FAF7F2;
+  initial-value: #FFFFFF;
 }
 @property --tone-surface {
   syntax: "<color>";
   inherits: true;
-  initial-value: #E9E2D6;
+  initial-value: #FFFFFF;
 }
 @property --tone-ink {
   syntax: "<color>";
@@ -25,7 +25,7 @@
 @property --tone-rule {
   syntax: "<color>";
   inherits: true;
-  initial-value: #DED8CD;
+  initial-value: #D2DBE3;
 }
 @property --tone-soft {
   syntax: "<color>";
@@ -77,58 +77,41 @@
 
 /* Paletas cromáticas por capítulo según Manual de Marca 2026 */
 :root,
-[data-tone="marfil"] {
-  --tone-bg: #FAF7F2;
-  --tone-surface: #FFFFFF;
-  --tone-ink: #141414;
-  --tone-accent: #1E4A73;
-  --tone-rule: #E2DBD0;
+[data-tone="blanco"],
+[data-tone="ceremonia"],
+[data-tone="jawi"] {
+  --tone-bg: var(--ceremony-white);
+  --tone-surface: var(--ceremony-white);
+  --tone-ink: var(--jawi-ink);
+  --tone-accent: var(--jawi-deep);
+  --tone-rule: color-mix(in srgb, var(--jawi-deep) 20%, transparent);
   --tone-soft: #4A545E;
 }
 
 [data-tone="ceremonia"] {
-  --tone-bg: #F3EEE6;
-  --tone-surface: #FFFFFF;
-  --tone-ink: #141414;
-  --tone-accent: #1E4A73;
-  --tone-rule: #DDD4C6;
-  --tone-soft: #524D46;
+  --tone-bg: #FAF2F0;
+  --tone-rule: var(--ceremony-rose);
 }
 
-[data-tone="fantasia"] {
-  --tone-bg: #0F2A4A;
-  --tone-surface: #16375E;
-  --tone-ink: #FAF7F2;
-  --tone-accent: #FFC93C;
-  --tone-rule: #FAF7F226;
-  --tone-soft: #C2E1FD;
-}
-
-[data-tone="atelier"] {
-  --tone-bg: #FAF7F2;
-  --tone-surface: #FFFFFF;
-  --tone-ink: #141414;
-  --tone-accent: #1E4A73;
-  --tone-rule: #E2DBD0;
-  --tone-soft: #4A545E;
+[data-tone="fantasia"],
+[data-tone="cierre"] {
+  --tone-bg: var(--fantasy-abyss);
+  --tone-surface: var(--jawi-deep);
+  --tone-ink: var(--ceremony-white);
+  --tone-accent: var(--fantasy-yellow);
+  --tone-rule: rgb(255 255 255 / 24%);
+  --tone-soft: var(--jawi-blue);
 }
 
 [data-tone="jawi"] {
-  --tone-bg: #C2E1FD;
-  --tone-surface: #FAF7F2;
-  --tone-ink: #141414;
-  --tone-accent: #1E4A73;
-  --tone-rule: #9EC5EA;
+  --tone-bg: var(--jawi-blue);
   --tone-soft: #203E5C;
 }
 
-[data-tone="perla"] {
-  --tone-bg: #E9E2D6;
-  --tone-surface: #FAF7F2;
-  --tone-ink: #141414;
-  --tone-accent: #1E4A73;
-  --tone-rule: #D4CBBC;
-  --tone-soft: #4A4F55;
+[data-tone="cierre"] {
+  --tone-bg: var(--jawi-deep);
+  --tone-surface: var(--fantasy-abyss);
+  --tone-accent: var(--jawi-blue);
 }
 
 /* Cuando JS sincroniza tonos, las secciones heredan la transición global */
@@ -306,7 +289,7 @@ button {
   transition: filter 400ms ease;
 }
 
-[data-tone="fantasia"] .brand-emblem img {
+:is([data-tone="fantasia"], [data-tone="cierre"]) .brand-emblem img {
   filter: drop-shadow(0 0 4px rgba(250, 247, 242, 0.78));
 }
 
@@ -957,7 +940,7 @@ button {
   gap: 12px 20px;
   padding: 14px clamp(18px, 2.5vw, 28px);
   border-top: 1px solid rgba(30, 74, 115, 0.16);
-  background: rgba(250, 247, 242, 0.42);
+  background: rgb(255 255 255 / 42%);
 }
 
 .personality-label {
@@ -978,7 +961,7 @@ button {
   padding: 5px 15px;
   border: 1px solid var(--jawi-ink);
   border-radius: var(--radius-pill);
-  background: var(--jawi-ivory);
+  background: var(--ceremony-white);
   color: var(--jawi-ink);
   font-size: 0.8rem;
   font-weight: 400;
@@ -1465,7 +1448,7 @@ button {
   border: 0;
   border-radius: 13px;
   overflow: hidden;
-  background: var(--ceremony-pearl);
+  background: var(--jawi-blue);
 }
 
 .craft-print-btn img {
@@ -1977,7 +1960,7 @@ button {
 
 .phone-frame {
   --phone-head-bg: #1E4A73;
-  --phone-chat-bg: #FAF7F2;
+  --phone-chat-bg: var(--ceremony-white);
   --phone-reply-bg: #C2E1FD;
 
   position: relative;
@@ -2227,7 +2210,7 @@ button {
   gap: 8px;
   padding: 8px 12px;
   border-top: 1px solid rgba(20, 20, 20, 0.09);
-  background: #F4EFE7;
+  background: var(--ceremony-white);
 }
 
 .phone-ctrl-btn {
