@@ -2424,7 +2424,21 @@ button {
 
 @media (max-width: 780px) {
   :root {
-    --header-offset: 82px;
+    --header-offset: 78px;
+    --chapter-pad: clamp(54px, 8vw, 72px);
+    --gutter: 16px;
+  }
+
+  .folio {
+    margin-bottom: 24px;
+  }
+
+  .hero-section {
+    padding-top: 90px;
+  }
+
+  .hero-intro {
+    margin-bottom: 22px;
   }
 
   .hero-universes {
@@ -2433,12 +2447,18 @@ button {
   }
 
   .universe-card {
-    min-height: 410px;
+    min-height: 360px;
+  }
+
+  .collection-header,
+  .craft-header,
+  .process-top {
+    margin-bottom: 28px;
   }
 
   .lookbook-grid {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 38px;
+    row-gap: 30px;
   }
 
   .lookbook-dresses .lookbook-card:nth-child(n),
@@ -2451,29 +2471,244 @@ button {
     aspect-ratio: 4 / 3;
   }
 
+  /* Pestañas y filtros táctiles en móvil */
+  .craft-toolbar {
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+  }
+
+  .craft-primary-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-radius: 16px;
+    padding: 4px;
+  }
+
+  .craft-tab {
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 8px;
+    font-size: 0.8rem;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .craft-subfilters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .craft-subfilters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .craft-chip {
+    flex-shrink: 0;
+  }
+
+  /* Mosaico de 2 columnas en móvil para evitar scroll excesivo */
   .craft-masonry,
   .craft-masonry[data-layout="compact"] {
-    columns: 1;
+    columns: 2;
+    column-gap: 12px;
+  }
+
+  .craft-card {
+    margin-bottom: 12px;
+    padding: 6px 6px 10px;
+    border-radius: 14px;
+  }
+
+  .craft-print-btn {
+    border-radius: 9px;
+  }
+
+  .craft-universe-pill {
+    top: 7px;
+    left: 7px;
+    padding: 3px 8px;
+    font-size: 0.63rem;
+  }
+
+  .craft-caption {
+    padding: 8px 4px 0;
+  }
+
+  .craft-caption-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .craft-caption h3 {
+    font-size: 1rem;
+  }
+
+  .craft-caption p {
+    display: none;
+  }
+
+  .real-work-bridge {
+    margin-top: 32px;
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .real-work-bridge .btn {
+    width: 100%;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 540px) {
+  .site-header {
+    top: 8px;
+    width: calc(100% - 16px);
+  }
+
+  .site-header-inner {
+    min-height: 54px;
+    padding: 6px 8px 6px 10px;
+  }
+
+  .brand-emblem,
+  .brand-emblem img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-meta strong {
+    font-size: 1.2rem;
+  }
+
   .brand-meta small {
     display: none;
   }
 
-  .header-cta span:first-child {
+  .header-cta {
+    min-height: 38px;
+    padding: 0 13px;
     font-size: 0.8rem;
+  }
+
+  .menu-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .folio {
+    font-size: 0.65rem;
+    letter-spacing: 0.11em;
+    gap: 10px;
+  }
+
+  .hero-heading {
+    font-size: clamp(2.55rem, 11vw, 3.2rem);
+  }
+
+  .hero-intro-top {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .eyebrow-pill {
+    font-size: 0.68rem;
+    padding: 6px 11px;
+  }
+
+  .universe-card {
+    min-height: 330px;
+    border-radius: 22px;
+  }
+
+  .universe-title {
+    font-size: clamp(2.4rem, 10vw, 3rem);
   }
 
   .universe-tags {
     display: none;
   }
 
+  .dresses-display {
+    font-size: clamp(3.1rem, 14vw, 4.2rem);
+  }
+
+  .fantasy-display {
+    font-size: clamp(2.85rem, 12.5vw, 3.9rem);
+  }
+
+  .craft-heading,
+  .visit-main-serif,
+  .process-heading {
+    font-size: clamp(2.45rem, 10.5vw, 3.2rem);
+  }
+
+  .collection-actions .btn,
+  .visit-cta-box .btn,
+  .craft-bottom-bar .btn {
+    width: 100%;
+  }
+
+  /* Evitar que la lupa y el sello giratorio se salgan del borde en móvil */
+  .visit-visuals {
+    padding-bottom: 24px;
+  }
+
+  .visit-photo-tag {
+    top: 12px;
+    right: 12px;
+    padding: 6px 11px;
+    font-size: 0.7rem;
+  }
+
+  .visit-loupe {
+    width: 112px;
+    left: 10px;
+    bottom: 4px;
+  }
+
+  .visit-loupe-mask {
+    border-width: 5px;
+  }
+
+  .visit-card-featured {
+    padding: 16px;
+  }
+
+  .step-trigger {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .step-trigger.is-active {
+    transform: none;
+  }
+
+  .phone-frame {
+    border-width: 6px;
+    border-radius: 28px;
+  }
+
+  .phone-chat-viewport {
+    height: 290px;
+  }
+
   .floating-wa {
-    right: 14px;
-    bottom: 14px;
-    padding: 0 15px;
-    min-height: 44px;
+    right: 12px;
+    bottom: 12px;
+    padding: 0 14px;
+    min-height: 42px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .craft-masonry,
+  .craft-masonry[data-layout="compact"] {
+    columns: 1;
   }
 }
