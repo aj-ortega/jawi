@@ -76,11 +76,12 @@ function buildWhatsAppUrl(text) {
   const phoneFrameEl = document.querySelector(".phone-frame");
 
   const TONE_HEX = {
-    paper: "#f7f0e6",
-    walnut: "#261914",
-    wine: "#391126",
-    atelier: "#f2e8da",
-    sand: "#ebe0d1",
+    marfil: "#FAF7F2",
+    ceremonia: "#F3EEE6",
+    fantasia: "#0F2A4A",
+    atelier: "#FAF7F2",
+    jawi: "#C2E1FD",
+    perla: "#E9E2D6",
   };
 
   const navItems = nav
@@ -126,7 +127,7 @@ function buildWhatsAppUrl(text) {
 
     // Sincronizar tono cromático según la sección dominante en pantalla
     const probeLine = window.innerHeight * 0.52;
-    let nextTone = "paper";
+    let nextTone = "marfil";
     for (const section of toneSections) {
       if (section.getBoundingClientRect().top > probeLine) break;
       nextTone = section.dataset.tone || nextTone;
