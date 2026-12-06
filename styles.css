@@ -704,7 +704,7 @@ button {
   display: grid;
   grid-template-columns: minmax(0, 50fr) minmax(0, 50fr);
   gap: clamp(14px, 1.8vw, 24px);
-  min-height: clamp(470px, 66vh, 650px);
+  min-height: clamp(580px, 80vh, 800px);
   transition: grid-template-columns 680ms var(--ease-spring);
 }
 
@@ -882,100 +882,6 @@ button {
 .universe-card:is(:hover, :focus-visible) .cta-circle {
   background: rgba(26, 15, 10, 0.15);
   transform: translateY(2px);
-}
-
-/* Banda de esencia de marca sobre Azul Jawi (#C2E1FD) */
-.hero-essence-wrap {
-  padding-bottom: clamp(36px, 5vw, 64px);
-}
-
-.brand-essence-band {
-  border-radius: var(--radius-lg);
-  background: var(--jawi-blue);
-  color: var(--jawi-ink);
-  border: 1px solid rgba(30, 74, 115, 0.16);
-  overflow: hidden;
-}
-
-.atelier-pillars {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.atelier-pillar {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: clamp(20px, 2.6vw, 28px) clamp(18px, 2.5vw, 28px);
-}
-
-.atelier-pillar + .atelier-pillar {
-  border-left: 1px solid rgba(30, 74, 115, 0.16);
-}
-
-.pillar-eyebrow {
-  color: var(--jawi-deep);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.atelier-pillar strong {
-  font: 500 clamp(1.3rem, 1.7vw, 1.55rem) / 1.15 var(--font-serif);
-  color: var(--jawi-ink);
-}
-
-.atelier-pillar span {
-  color: #24384D;
-  font-size: 0.88rem;
-  line-height: 1.45;
-}
-
-.personality-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
-  padding: 14px clamp(18px, 2.5vw, 28px);
-  border-top: 1px solid rgba(30, 74, 115, 0.16);
-  background: rgb(255 255 255 / 42%);
-}
-
-.personality-label {
-  color: var(--jawi-ink);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.personality-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.personality-pills span {
-  padding: 5px 15px;
-  border: 1px solid var(--jawi-ink);
-  border-radius: var(--radius-pill);
-  background: var(--ceremony-white);
-  color: var(--jawi-ink);
-  font-size: 0.8rem;
-  font-weight: 400;
-}
-
-@media (max-width: 860px) {
-  .atelier-pillars {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .atelier-pillar + .atelier-pillar {
-    border-left: 0;
-    border-top: 1px solid rgba(30, 74, 115, 0.16);
-  }
 }
 
 /* ==========================================================================
